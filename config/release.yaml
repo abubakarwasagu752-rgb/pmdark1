@@ -1,0 +1,32 @@
+# Release metadata for GitHub and Zenodo.
+# Written by scripts/46_release.py from its command-line flags —
+# pass them again to change anything. No need to edit this by hand.
+
+github:
+  owner: abubakarwasagu752-rgb
+  repo: pmdark1
+  private: false
+  default_branch: main
+zenodo:
+  mode: reserve
+  sandbox_first: false
+  upload_type: software
+  access_right: open
+  keywords:
+  - protein language model
+  - function annotation
+  - dark proteome
+  - Penaeus monodon
+  - whitening
+  - Gene Ontology
+licence:
+  code: MIT
+  data: CC-BY-4.0
+authors:
+- name: Saadu, Abubakar
+  affiliation: Department of Microbiology, Faculty of Science, King Mongkut's University
+    of Technology Thonburi, Bangkok 10140, Thailand
+  orcid: 0009-0002-2116-9289
+corresponding: https://github.com/abubakarwasagu752-rgb/pmdark1/issues
+title: A disorder-enriched, structurally heterogeneous dark proteome in Penaeus monodon
+  hemocytes revealed by whitening-calibrated protein language models
