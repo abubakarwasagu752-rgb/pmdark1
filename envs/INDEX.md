@@ -8,12 +8,12 @@ This supersedes `ENVIRONMENT.txt` in the same directory, which recorded only the
 
 | env | conda pkgs | pip pkgs | prefix |
 |---|---:|---:|---|
-| `busco` | 253 | 27 | `/storage/slurm/home/68090800301@cpe.kmutt.ac.th/pmdark_work/envs/busco` |
-| `esmprobe` | 96 | 66 | `/storage/slurm/home/68090800301@cpe.kmutt.ac.th/miniconda3/envs/esmprobe` |
-| `gmx_gpu` | 17 | 0 | `/storage/slurm/home/68090800301@cpe.kmutt.ac.th/miniconda3/envs/gmx_gpu` |
-| `miniconda3` | 129 | 71 | `/storage/slurm/home/68090800301@cpe.kmutt.ac.th/miniconda3` |
-| `pmbio` | 231 | 46 | `/storage/slurm/home/68090800301@cpe.kmutt.ac.th/pmdark_work/envs/pmbio` |
-| `serprot` | 128 | 84 | `/storage/slurm/home/68090800301@cpe.kmutt.ac.th/miniconda3/envs/serprot` |
+| `busco` | 253 | 27 | `/home/user/pmdark_work/envs/busco` |
+| `esmprobe` | 96 | 66 | `/home/user/miniconda3/envs/esmprobe` |
+| `gmx_gpu` | 17 | 0 | `/home/user/miniconda3/envs/gmx_gpu` |
+| `miniconda3` | 129 | 71 | `/home/user/miniconda3` |
+| `pmbio` | 231 | 46 | `/home/user/pmdark_work/envs/pmbio` |
+| `serprot` | 128 | 84 | `/home/user/miniconda3/envs/serprot` |
 
 ## Where each tool lives
 

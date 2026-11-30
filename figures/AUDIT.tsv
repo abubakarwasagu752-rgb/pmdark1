@@ -94,59 +94,59 @@ Figure 4	A	still orphan	E=10	43	orphan_hardening.json	survival[10].still_orphan
 Figure 4	B	no BLAST-class hit	n=94	0.664024	orphan_hardening.json	strata[DIAMOND-orphan].fmax
 Figure 4	B	no hit, either search	n=70	0.625141	orphan_hardening.json	strata[HARDENED].fmax
 Figure 4	B	profile hit only	n=24	0.734404	orphan_hardening.json	strata[dropped (had a profile hit)].fmax
-Figure 5	A	uncharacterized	decile 1	3.367	matched_enrichment.json	decile_table[1].unc_frac x100
-Figure 5	A	uncharacterized	decile 2	6.06061	matched_enrichment.json	decile_table[2].unc_frac x100
-Figure 5	A	uncharacterized	decile 3	15.0862	matched_enrichment.json	decile_table[3].unc_frac x100
-Figure 5	A	uncharacterized	decile 4	13.2701	matched_enrichment.json	decile_table[4].unc_frac x100
-Figure 5	A	uncharacterized	decile 5	24	matched_enrichment.json	decile_table[5].unc_frac x100
-Figure 5	A	uncharacterized	decile 6	23.3533	matched_enrichment.json	decile_table[6].unc_frac x100
-Figure 5	A	uncharacterized	decile 7	27.2727	matched_enrichment.json	decile_table[7].unc_frac x100
-Figure 5	A	uncharacterized	decile 8	28.0822	matched_enrichment.json	decile_table[8].unc_frac x100
-Figure 5	A	uncharacterized	decile 9	32.1168	matched_enrichment.json	decile_table[9].unc_frac x100
-Figure 5	A	uncharacterized	decile 10	28	matched_enrichment.json	decile_table[10].unc_frac x100
-Figure 5	A	described	decile 1	5.02216	matched_enrichment.json	decile_table[1].desc_frac x100
-Figure 5	A	described	decile 2	4.64789	matched_enrichment.json	decile_table[2].desc_frac x100
-Figure 5	A	described	decile 3	11.3208	matched_enrichment.json	decile_table[3].desc_frac x100
-Figure 5	A	described	decile 4	19.5282	matched_enrichment.json	decile_table[4].desc_frac x100
-Figure 5	A	described	decile 5	25.1564	matched_enrichment.json	decile_table[5].desc_frac x100
-Figure 5	A	described	decile 6	27.3515	matched_enrichment.json	decile_table[6].desc_frac x100
-Figure 5	A	described	decile 7	34.6535	matched_enrichment.json	decile_table[7].desc_frac x100
-Figure 5	A	described	decile 8	39.8551	matched_enrichment.json	decile_table[8].desc_frac x100
-Figure 5	A	described	decile 9	43.7276	matched_enrichment.json	decile_table[9].desc_frac x100
-Figure 5	A	described	decile 10	52.3429	matched_enrichment.json	decile_table[10].desc_frac x100
-Figure 5	B	Cliff's delta	decile 1	-0.0450045	matched_enrichment.json	fold_change.within_deciles[1].delta
-Figure 5	B	Cliff's delta	decile 2	-0.0402049	matched_enrichment.json	fold_change.within_deciles[2].delta
-Figure 5	B	Cliff's delta	decile 3	-0.0691514	matched_enrichment.json	fold_change.within_deciles[3].delta
-Figure 5	B	Cliff's delta	decile 4	-0.135875	matched_enrichment.json	fold_change.within_deciles[4].delta
-Figure 5	B	Cliff's delta	decile 5	-0.0405149	matched_enrichment.json	fold_change.within_deciles[5].delta
-Figure 5	B	Cliff's delta	decile 6	-0.105324	matched_enrichment.json	fold_change.within_deciles[6].delta
-Figure 5	B	Cliff's delta	decile 7	-0.127408	matched_enrichment.json	fold_change.within_deciles[7].delta
-Figure 5	B	Cliff's delta	decile 8	-0.185924	matched_enrichment.json	fold_change.within_deciles[8].delta
-Figure 5	B	Cliff's delta	decile 9	-0.214156	matched_enrichment.json	fold_change.within_deciles[9].delta
-Figure 5	B	Cliff's delta	decile 10	-0.313029	matched_enrichment.json	fold_change.within_deciles[10].delta
-Figure 5	C	target proteins	biological process	127	annotation_summary.json	yield.biological_process
-Figure 5	C	target proteins	molecular function	136	annotation_summary.json	yield.molecular_function
-Figure 5	C	target proteins	cellular comp. only	149	annotation_summary.json	yield.cellular_component_only
-Figure 6	A	nested definition	no BLAST
+Figure 5	A	nested definition	no BLAST
 hit	0.664024	fmax_structural.json	panels.ORPHAN_nohit.fmax
-Figure 6	A	nested definition	+ profile
+Figure 5	A	nested definition	+ profile
 hit	0.625141	fmax_structural.json	panels.HARDENED.fmax
-Figure 6	A	nested definition	+ structure
+Figure 5	A	nested definition	+ structure
 hit	0.649171	fmax_structural.json	panels.STRUCT_HARDENED.fmax
-Figure 6	A	complement	profile-
+Figure 5	A	complement	profile-
 rescued	0.734404	fmax_structural.json	panels.RESCUED_PROFILE.fmax
-Figure 6	A	complement	structure-
+Figure 5	A	complement	structure-
 rescued	0.559299	fmax_structural.json	panels.RESCUED_STRUCTURE.fmax
-Figure 6	B	no homologue / structure	count	57	target_intersection.json	no_sequence_with_structure
-Figure 6	B	no homologue / none	count	133	target_intersection.json	no_sequence_no_structure
-Figure 6	B	homologue / structure	count	100	target_intersection.json	has_sequence_with_structure
-Figure 6	B	homologue / none	count	38	target_intersection.json	has_sequence_no_structure
-Figure 6	C	dark	length-matched	2.85714	structural_stats.json	coherence.dark.fraction x100
-Figure 6	C	control	length-matched	30	structural_stats.json	coherence.background.fraction x100
-Figure 6	C	dark	3Di-entropy-matched	2.85714	disorder_matched.json	matched.dark_fraction x100
-Figure 6	C	control	3Di-entropy-matched	21.7391	disorder_matched.json	matched.matched_fraction x100
-Figure 6	D	dark disordered	fraction	27.1429	disorder_matched.json	sequence.uversky_dark x100
-Figure 6	D	background disordered	fraction	11.3797	disorder_matched.json	sequence.uversky_pool x100
+Figure 5	B	no homologue / structure	count	57	target_intersection.json	no_sequence_with_structure
+Figure 5	B	no homologue / none	count	133	target_intersection.json	no_sequence_no_structure
+Figure 5	B	homologue / structure	count	100	target_intersection.json	has_sequence_with_structure
+Figure 5	B	homologue / none	count	38	target_intersection.json	has_sequence_no_structure
+Figure 5	C	dark	length-matched	2.85714	structural_stats.json	coherence.dark.fraction x100
+Figure 5	C	control	length-matched	30	structural_stats.json	coherence.background.fraction x100
+Figure 5	C	dark	3Di-entropy-matched	2.85714	disorder_matched.json	matched.dark_fraction x100
+Figure 5	C	control	3Di-entropy-matched	21.7391	disorder_matched.json	matched.matched_fraction x100
+Figure 5	D	dark disordered	fraction	27.1429	disorder_matched.json	sequence.uversky_dark x100
+Figure 5	D	background disordered	fraction	11.3797	disorder_matched.json	sequence.uversky_pool x100
+Figure 6	A	uncharacterized	decile 1	3.367	matched_enrichment.json	decile_table[1].unc_frac x100
+Figure 6	A	uncharacterized	decile 2	6.06061	matched_enrichment.json	decile_table[2].unc_frac x100
+Figure 6	A	uncharacterized	decile 3	15.0862	matched_enrichment.json	decile_table[3].unc_frac x100
+Figure 6	A	uncharacterized	decile 4	13.2701	matched_enrichment.json	decile_table[4].unc_frac x100
+Figure 6	A	uncharacterized	decile 5	24	matched_enrichment.json	decile_table[5].unc_frac x100
+Figure 6	A	uncharacterized	decile 6	23.3533	matched_enrichment.json	decile_table[6].unc_frac x100
+Figure 6	A	uncharacterized	decile 7	27.2727	matched_enrichment.json	decile_table[7].unc_frac x100
+Figure 6	A	uncharacterized	decile 8	28.0822	matched_enrichment.json	decile_table[8].unc_frac x100
+Figure 6	A	uncharacterized	decile 9	32.1168	matched_enrichment.json	decile_table[9].unc_frac x100
+Figure 6	A	uncharacterized	decile 10	28	matched_enrichment.json	decile_table[10].unc_frac x100
+Figure 6	A	described	decile 1	5.02216	matched_enrichment.json	decile_table[1].desc_frac x100
+Figure 6	A	described	decile 2	4.64789	matched_enrichment.json	decile_table[2].desc_frac x100
+Figure 6	A	described	decile 3	11.3208	matched_enrichment.json	decile_table[3].desc_frac x100
+Figure 6	A	described	decile 4	19.5282	matched_enrichment.json	decile_table[4].desc_frac x100
+Figure 6	A	described	decile 5	25.1564	matched_enrichment.json	decile_table[5].desc_frac x100
+Figure 6	A	described	decile 6	27.3515	matched_enrichment.json	decile_table[6].desc_frac x100
+Figure 6	A	described	decile 7	34.6535	matched_enrichment.json	decile_table[7].desc_frac x100
+Figure 6	A	described	decile 8	39.8551	matched_enrichment.json	decile_table[8].desc_frac x100
+Figure 6	A	described	decile 9	43.7276	matched_enrichment.json	decile_table[9].desc_frac x100
+Figure 6	A	described	decile 10	52.3429	matched_enrichment.json	decile_table[10].desc_frac x100
+Figure 6	B	Cliff's delta	decile 1	-0.0450045	matched_enrichment.json	fold_change.within_deciles[1].delta
+Figure 6	B	Cliff's delta	decile 2	-0.0402049	matched_enrichment.json	fold_change.within_deciles[2].delta
+Figure 6	B	Cliff's delta	decile 3	-0.0691514	matched_enrichment.json	fold_change.within_deciles[3].delta
+Figure 6	B	Cliff's delta	decile 4	-0.135875	matched_enrichment.json	fold_change.within_deciles[4].delta
+Figure 6	B	Cliff's delta	decile 5	-0.0405149	matched_enrichment.json	fold_change.within_deciles[5].delta
+Figure 6	B	Cliff's delta	decile 6	-0.105324	matched_enrichment.json	fold_change.within_deciles[6].delta
+Figure 6	B	Cliff's delta	decile 7	-0.127408	matched_enrichment.json	fold_change.within_deciles[7].delta
+Figure 6	B	Cliff's delta	decile 8	-0.185924	matched_enrichment.json	fold_change.within_deciles[8].delta
+Figure 6	B	Cliff's delta	decile 9	-0.214156	matched_enrichment.json	fold_change.within_deciles[9].delta
+Figure 6	B	Cliff's delta	decile 10	-0.313029	matched_enrichment.json	fold_change.within_deciles[10].delta
+Figure 6	C	target proteins	biological process	127	annotation_summary.json	yield.biological_process
+Figure 6	C	target proteins	molecular function	136	annotation_summary.json	yield.molecular_function
+Figure 6	C	target proteins	cellular comp. only	149	annotation_summary.json	yield.cellular_component_only
 Figure S1	A	STAT-dependent dark	rank 0	17.9878	lineage.json	targets.distribution cumulative/targets.n
 Figure S1	A	STAT-dependent dark	rank 1	44.2073	lineage.json	targets.distribution cumulative/targets.n
 Figure S1	A	STAT-dependent dark	rank 2	46.0366	lineage.json	targets.distribution cumulative/targets.n

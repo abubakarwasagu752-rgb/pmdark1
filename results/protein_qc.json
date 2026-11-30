@@ -1,6 +1,6 @@
 {
-  "pep": "/storage/slurm/home/68090800301@cpe.kmutt.ac.th/pmdark_work/proteins/transdecoder/merged_filtered.cDNA.fasta.transdecoder.pep",
-  "genome_gff3": "/storage/slurm/home/68090800301@cpe.kmutt.ac.th/pmdark_work/proteins/transdecoder/merged_filtered.cDNA.fasta.transdecoder.genome.gff3",
+  "pep": "/home/user/pmdark_work/proteins/transdecoder/merged_filtered.cDNA.fasta.transdecoder.pep",
+  "genome_gff3": "/home/user/pmdark_work/proteins/transdecoder/merged_filtered.cDNA.fasta.transdecoder.genome.gff3",
   "n_proteins": 25255,
   "categories": {
     "novel": 2108,

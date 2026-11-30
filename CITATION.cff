@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: If you use this software, please cite it as below.
 title: "A disorder-enriched, structurally heterogeneous dark proteome in Penaeus monodon hemocytes revealed by whitening-calibrated protein language models"
 type: software
-version: 0.1.0-20261111
-date-released: 2026-11-11
+version: 0.1.0-20261130
+date-released: 2026-11-30
 license: MIT
 authors:
   - family-names: "Saadu"

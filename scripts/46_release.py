@@ -111,6 +111,64 @@ def human(n: float) -> str:
     return f"{n:.1f} GB"
 
 
+# Absolute paths recorded by the pipeline carry the cluster account name,
+# which on this system is an institutional identifier. That is useful
+# provenance on the machine that produced the files and unwanted in a
+# permanent public record, so the analysis tree keeps it and the release
+# strips it: the deposit then shows the shape of the paths without naming
+# the person. The account is read from the environment rather than
+# written here, so this works for whoever runs the release.
+REDACT_SUFFIXES = {".json", ".py", ".md", ".yaml", ".yml", ".tsv", ".csv",
+                   ".txt", ".cff", ".sh", ".cfg", ".toml", ".log"}
+
+
+def redact_map() -> list[tuple[str, str]]:
+    """Replacements for staged text files, longest pattern first.
+
+    Longest first matters: the home path contains the bare account, so
+    replacing the account alone would leave a mangled path behind.
+    """
+    home = str(Path.home())
+    user = Path.home().name
+    # A very short account name would collide with ordinary words, so it
+    # is left alone rather than risk corrupting the deposited text.
+    if not user or len(user) < 6:
+        return []
+    return sorted({(home, "/home/user"), (user, "user")},
+                  key=lambda p: -len(p[0]))
+
+
+def copy_redacted(src: Path, dst: Path,
+                  pairs: list[tuple[str, str]]) -> int:
+    """Copy src to dst, redacting text files. Returns occurrences removed.
+
+    Anything that is not decodable UTF-8 text, or not a suffix known to
+    hold text, is copied byte for byte. A redacted file is written fresh
+    and then given the source's timestamps, so the deposit still records
+    when the analysis produced it.
+    """
+    if not pairs or src.suffix.lower() not in REDACT_SUFFIXES:
+        shutil.copy2(src, dst)
+        return 0
+    try:
+        text = src.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        shutil.copy2(src, dst)
+        return 0
+    hits = 0
+    for old, new in pairs:
+        n = text.count(old)
+        if n:
+            text = text.replace(old, new)
+            hits += n
+    if not hits:
+        shutil.copy2(src, dst)
+        return 0
+    dst.write_text(text, encoding="utf-8")
+    shutil.copystat(src, dst)
+    return hits
+
+
 import re                                                      # noqa: E402
 
 ORCID_RE = re.compile(r"^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$")
@@ -883,11 +941,22 @@ def main() -> int:
 
     repo.mkdir(parents=True, exist_ok=True)
     zdir.mkdir(parents=True, exist_ok=True)
+    pairs = redact_map()
+    n_hits = n_files = 0
     for src, rel in plan:
         dst = repo / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(src, dst)
+        hits = copy_redacted(src, dst, pairs)
+        if hits:
+            n_hits += hits
+            n_files += 1
     log(f"staged {len(plan)} files into {repo}")
+    if pairs:
+        if n_files:
+            log(f"redacted the cluster account from {n_files} staged "
+                f"file(s), {n_hits} occurrence(s) in total")
+        else:
+            log("no occurrence of the cluster account in the staged files")
 
     rows = readme_numbers(res)
     holders = "; ".join(a["name"] for a in meta["authors"])

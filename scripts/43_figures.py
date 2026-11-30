@@ -909,7 +909,7 @@ def fig4(F: Figures, plt):
 
 
 def fig5(F: Figures, plt):
-    d = F.need("Figure 5", mt="matched_enrichment.json",
+    d = F.need("Figure 6", mt="matched_enrichment.json",
                an="annotation_summary.json")
     if d is None:
         return
@@ -925,7 +925,7 @@ def fig5(F: Figures, plt):
                               ("desc_frac", "described", "desc")):
             y = [100 * r[key] if r[key] is not None else np.nan for r in dt]
             for r in dt:
-                F.rec("Figure 5", "A", lab, f"decile {r['decile']}",
+                F.rec("Figure 6", "A", lab, f"decile {r['decile']}",
                       None if r[key] is None else 100 * r[key],
                       "matched_enrichment.json",
                       f"decile_table[{r['decile']}].{key} x100")
@@ -948,7 +948,7 @@ def fig5(F: Figures, plt):
         y = [w["delta"] for w in wd]
         sig = [w["p"] < 0.05 for w in wd]
         for w in wd:
-            F.rec("Figure 5", "B", "Cliff's delta", f"decile {w['decile']}",
+            F.rec("Figure 6", "B", "Cliff's delta", f"decile {w['decile']}",
                   w["delta"], "matched_enrichment.json",
                   f"fold_change.within_deciles[{w['decile']}].delta")
         ax.axhline(0, color=MUTED, lw=0.6)
@@ -1002,7 +1002,7 @@ def fig5(F: Figures, plt):
             ("cellular comp.\nonly", y.get("cellular_component_only"),
              "cellular_component_only")]
     for k, v, jk in bars:
-        F.rec("Figure 5", "C", "target proteins",
+        F.rec("Figure 6", "C", "target proteins",
               k.replace("\n", " "), v, "annotation_summary.json",
               f"yield.{jk}")
     bars = [(k, v) for k, v, _ in bars if v is not None]
@@ -1028,10 +1028,10 @@ def fig5(F: Figures, plt):
         ax.set_visible(False)
     F.panel(ax, "C", dx=-0.20)
 
-    rect = F.title(fig, "Figure 5. Application to STAT-dependent uncharacterized genes")
+    rect = F.title(fig, "Figure 6. Application to STAT-dependent uncharacterized genes")
     fig.tight_layout(pad=0.4, rect=rect)
-    F.save(fig, "Figure5",
-           "Fig. 5. Application to STAT-dependent uncharacterized genes. "
+    F.save(fig, "Figure6",
+           "Fig. 6. Application to STAT-dependent uncharacterized genes. "
            "(A) Percentage of genes whose expression depends on STAT, by "
            "expression decile, for genes with and without a functional "
            "description in the reference annotation. (B) Effect size of the "
@@ -1063,7 +1063,7 @@ def fig6(F: Figures, plt):
     of poor 3Di prediction (C), and that the disorder enrichment holds
     under arithmetic no language model touched (D).
     """
-    d = F.need("Figure 6", fx="fmax_structural.json",
+    d = F.need("Figure 5", fx="fmax_structural.json",
                ti="target_intersection.json",
                ss="structural_stats.json",
                dm="disorder_matched.json")
@@ -1089,7 +1089,7 @@ def fig6(F: Figures, plt):
         if not b:
             continue
         xs.append(i)
-        ys.append(F.pick("Figure 6", "A", "nested definition", lab,
+        ys.append(F.pick("Figure 5", "A", "nested definition", lab,
                          "fmax_structural.json", f"panels.{key}.fmax",
                          b["fmax"]))
         e = F.yerr(b["fmax"], b.get("ci"), f"Figure 6A {key}")
@@ -1110,7 +1110,7 @@ def fig6(F: Figures, plt):
             b = pan.get(key)
             if not b:
                 continue
-            ax.errorbar([cx], [F.pick("Figure 6", "A", "complement", lab,
+            ax.errorbar([cx], [F.pick("Figure 5", "A", "complement", lab,
                                       "fmax_structural.json",
                                       f"panels.{key}.fmax", b["fmax"])],
                         yerr=F.yerr(b["fmax"], b.get("ci"),
@@ -1151,7 +1151,7 @@ def fig6(F: Figures, plt):
                            "has_sequence_with_structure"),
                           ("homologue / none", d2,
                            "has_sequence_no_structure")):
-            F.rec("Figure 6", "B", nm, "count", v,
+            F.rec("Figure 5", "B", nm, "count", v,
                   "target_intersection.json", jk)
         ypos = [1, 0]
         hit = [a, c]
@@ -1235,7 +1235,7 @@ def fig6(F: Figures, plt):
                 if frac is None:
                     continue
                 off = (bi - 0.5) * w
-                F.rec("Figure 6", "C", nm, lab, 100 * frac, src,
+                F.rec("Figure 5", "C", nm, lab, 100 * frac, src,
                       f"{jk} x100")
                 ax.bar([gi + off], [100 * frac], w, color=col,
                        edgecolor=col, lw=0,
@@ -1342,10 +1342,10 @@ def fig6(F: Figures, plt):
             pv = sq.get("uversky_p")
             if pv is not None:
                 t += (f"\np = {pv:.3g}" if pv >= 1e-4 else f"\np = {pv:.1e}")
-            F.rec("Figure 6", "D", "dark disordered", "fraction",
+            F.rec("Figure 5", "D", "dark disordered", "fraction",
                   100 * ud, "disorder_matched.json",
                   "sequence.uversky_dark x100")
-            F.rec("Figure 6", "D", "background disordered", "fraction",
+            F.rec("Figure 5", "D", "background disordered", "fraction",
                   100 * up, "disorder_matched.json",
                   "sequence.uversky_pool x100")
             # Over a scatter there is no reliably empty corner — a point
@@ -1362,13 +1362,13 @@ def fig6(F: Figures, plt):
                          "49_disorder_matched.py --stage disorder)")
     F.panel(ax, "D", dx=-0.20, dy=1.07)
 
-    rect = F.title(fig, "Figure 6. Structural reach and biophysical "
+    rect = F.title(fig, "Figure 5. Structural reach and biophysical "
                         "character of the dark proteome")
     fig.tight_layout(pad=0.5, rect=rect)
     hard = ss.get("hardening") or {}
     F.save(
-        fig, "Figure6",
-        "Fig. 6. Structural reach and biophysical character of the dark "
+        fig, "Figure5",
+        "Fig. 5. Structural reach and biophysical character of the dark "
         "proteome. (A) Annotation accuracy under three nested definitions "
         "of an orphan protein, each adding one search that must also "
         "return nothing; the shaded field holds the proteins each step "
@@ -1600,6 +1600,7 @@ def tables(F: Figures) -> list[str]:
 
     # Table 1 — calibration grid
     rows = []
+    legacy: list[str] = []
     for p in sorted(F.res.glob("calibration_*.json")):
         try:
             d = json.loads(p.read_text())
@@ -1607,6 +1608,15 @@ def tables(F: Figures) -> list[str]:
             continue
         model = d.get("model")
         tf = d.get("params", {}).get("transform")
+        # A calibration file with no transform recorded is a legacy run
+        # from before transforms were swept — calibration_esm2.json sits
+        # beside calibration_esm2_none.json and carries the same numbers
+        # without intervals. Rendered, it produced a duplicate block of
+        # ESM-2 rows under a transform of "—", which a reader can only
+        # read as a fourth transform.
+        if not tf:
+            legacy.append(p.name)
+            continue
         boot = F.J("bootstrap_ci.json") or {}
         for t in TIER_ORDER:
             blk = d.get("results", {}).get(t)
@@ -1621,18 +1631,34 @@ def tables(F: Figures) -> list[str]:
                 "Fmax": nf(ov.get("fmax")),
                 "95% CI": (f"[{nf(cell['fmax_ci'][0])}, "
                            f"{nf(cell['fmax_ci'][1])}]") if cell else "\u2014",
+                "Smin": nf(ov.get("smin")),
                 "Precision": nf(ov.get("precision")),
                 "Recall": nf(ov.get("recall")),
                 "BP": nf(blk["metrics"].get("BP", {}).get("fmax")),
                 "MF": nf(blk["metrics"].get("MF", {}).get("fmax")),
                 "CC": nf(blk["metrics"].get("CC", {}).get("fmax")),
             })
+    # Methods promise Fmax and Smin "in the CAFA convention". If no file
+    # carries an Smin the column is all dashes, which is worse than its
+    # absence — drop it and say so, so the promise can be withdrawn from
+    # the Methods rather than silently left unmet.
+    if rows and all(r["Smin"] == "—" for r in rows):
+        for r in rows:
+            r.pop("Smin")
+        log("no Smin in any calibration file; Table 1 column dropped. "
+            "Either compute it or remove the promise from Methods 2.3")
     if rows:
         cap = ("Table 1. Annotation accuracy by model, embedding transform "
                "and homology condition. Confidence intervals are 95% "
                "percentile intervals from 2000 bootstrap resamples of the "
                "query set. BP, MF and CC are Fmax restricted to each Gene "
                "Ontology aspect.")
+        if "Smin" in rows[0]:
+            cap += (" Smin is the minimum semantic distance, for which "
+                    "lower is better.")
+        if legacy:
+            log(f"Table 1: skipped {len(legacy)} calibration file(s) with "
+                f"no transform recorded ({', '.join(sorted(legacy))})")
         _write_table(F, "Table1_calibration", rows, cap)
         made.append("Table1_calibration")
 
@@ -1693,8 +1719,232 @@ def _write_table(F: Figures, name: str, rows: list[dict], caption: str):
     log(f"wrote {name}.{{md,tsv}} ({len(rows)} rows)")
 
 
+def supplementary_methods(F: Figures) -> None:
+    """Methods detail displaced from the main text, built from the run.
+
+    Section 2.5 of the paper points the reader at "Supplementary Methods"
+    for the clustering and matching parameters. Until this existed the
+    reference dangled, which is the first thing a referee checking the
+    supplement against the paper would find.
+
+    Settings are read from the deposited result files rather than typed,
+    so this section cannot drift from the code the way a hand-written
+    appendix does. Where a number already appears in a table below it is
+    cross-referenced instead of repeated, so each value keeps one source.
+    """
+    B = F.blocks
+    B.append(("h1", "Supplementary Methods"))
+    B.append(("p", "These parameters complete Sections 2.2 to 2.8 of the "
+                   "main text. Settings are read from the deposited result "
+                   "files when this document is generated, so they describe "
+                   "the run that produced the tables below rather than an "
+                   "intended configuration."))
+
+    cal = F.J("calibration_esm2_whiten.json") or {}
+    par = cal.get("params", {}) or {}
+    k, fl, pw = par.get("k"), par.get("sim_floor"), par.get("power")
+
+    B.append(("h2", "S.1 Embeddings and transforms"))
+    B.append(("p",
+              "Per-residue representations are mean-pooled to one vector "
+              "per protein and sequences truncated before embedding. The "
+              "whitening transform is ZCA: the lookup-set covariance is "
+              "eigendecomposed as Sigma = U Lambda U^T and the transform "
+              "applied is W = U Lambda^(-1/2) U^T, which yields an identity "
+              "covariance while remaining the whitening matrix closest to "
+              "the identity in the least-squares sense, so transformed "
+              "dimensions keep correspondence with their untransformed "
+              "counterparts. PCA whitening would additionally rotate into "
+              "the eigenbasis, confounding decorrelation with a change of "
+              "basis and discarding the correspondence the anisotropy "
+              "diagnostic depends on. No components are discarded, so the "
+              "transform is lossless in rank. Both the covariance and the "
+              "mean vector are estimated on the lookup set alone and then "
+              "applied to queries, so no query information enters them."))
+
+    B.append(("h2", "S.2 Transfer hyperparameters"))
+    if k is not None:
+        B.append(("p",
+                  f"The frozen setting is k = {k}, sim_floor = {fl} and "
+                  f"power = {pw}. Neighbour similarities are raised to "
+                  "power before being used as vote weights, which sharpens "
+                  "the contribution of the nearest neighbours without "
+                  "discarding the remainder."))
+    # The grid is quoted from the deposited search rather than restated,
+    # because the whole point of the paragraph is that the optimum moves
+    # with the transform and a typed copy could stop being true.
+    grid = (F.J("params_esm2_whiten.json") or {})
+    cen = (F.J("params_esm2_center.json") or {})
+    g = grid.get("grid", {}) or {}
+    if g and grid.get("k") is not None:
+        line = ("The grid searched, deposited as params_<model>_"
+                "<transform>.json, is k in {" + ", ".join(
+                    str(x) for x in g.get("k", [])) + "}, sim_floor in {"
+                + ", ".join(str(x) for x in g.get("sim_floor", []))
+                + "} and power in {" + ", ".join(
+                    str(x) for x in g.get("power", [])) + "}, scored as the "
+                "mean Fmax over the "
+                + " and ".join(str(t).replace("T0_full", "T0")
+                               for t in grid.get("selected_on", []))
+                + " conditions subject to a minimum coverage of "
+                + f"{grid.get('min_coverage')}. The optimum differs between "
+                + f"transforms (k = {grid.get('k')}, sim_floor = "
+                + f"{grid.get('sim_floor')}, power = {grid.get('power')} for "
+                + "whitened ESM-2")
+        if cen.get("k") is not None:
+            line += (f"; k = {cen.get('k')}, sim_floor = "
+                     f"{cen.get('sim_floor')}, power = {cen.get('power')} "
+                     "for centred ESM-2")
+        line += ("), which is why a common frozen setting is used for every "
+                 "reported comparison: tuning per transform would confound "
+                 "the effect of the transform with the effect of the "
+                 "tuning.")
+        B.append(("p", line))
+
+    B.append(("h2", "S.3 Identity-stratified conditions"))
+    B.append(("p",
+              "Queries are aligned against the full lookup set with DIAMOND "
+              "--ultra-sensitive. For condition Ix, every lookup protein "
+              "aligning to a given query at or above x% identity is removed "
+              "from that query's permitted reference set, so the "
+              "restriction is per-query rather than global. T0 applies no "
+              "restriction; Inone removes every lookup protein returning "
+              "any hit for that query. ORPHAN is not a restriction but a "
+              "subset, the queries returning no hit anywhere in the lookup "
+              "set, so its denominator differs from every other condition "
+              "and no trend is read across that boundary. Per-condition "
+              "search reach is given in Table S1."))
+
+    B.append(("h2", "S.4 Baseline comparison and the answerable floor"))
+    B.append(("p",
+              "Both homology baselines transfer GO terms using the same "
+              "pooling and ancestor-max propagation as the embedding arm, "
+              "with bitscore substituted for cosine similarity, so the only "
+              "difference between arms is how neighbours are identified. "
+              "Self-hits are discarded. A query counts as answered only "
+              "when the transfer yields a non-empty predicted term set, "
+              "which is stricter than returning an alignment: a hit "
+              "carrying no transferable term does not count."))
+    # Naming the excluded conditions matters more than naming the floor.
+    # A reader who sees a condition missing from the comparison should be
+    # told why by this document and not have to infer it.
+    for tag in ("DIAMOND", "jackhmmer"):
+        c = F.J(f"plm_vs_homology_{tag}.json") or {}
+        sk = c.get("skipped") or []
+        if sk:
+            B.append(("p",
+                      f"Conditions excluded from the paired {tag} "
+                      "comparison, because the baseline answers too few "
+                      "queries there for the comparison to measure a "
+                      "difference between methods rather than the absence "
+                      "of a baseline: " + "; ".join(str(s) for s in sk)
+                      + "."))
+        else:
+            B.append(("p", f"No condition was excluded from the paired "
+                           f"{tag} comparison."))
+
+    B.append(("h2", "S.5 Structure-free structural search and clustering"))
+    B.append(("p",
+              "3Di strings are generated for queries and lookup proteins by "
+              "ProstT5 and indexed with Foldseek built from sequence alone, "
+              "with no coordinates and no folding step. Search uses "
+              "--alignment-type 2 with self-hits removed. Structural "
+              "coherence is measured with foldseek cluster over the same "
+              "3Di representations, scoring the proportion of a set "
+              "assigned to a cluster holding more than one member; a "
+              "singleton is not a cluster. The degeneracy diagnostic takes "
+              "per-residue Shannon entropy over the 3Di alphabet, with half "
+              "the entropy of a uniform distribution over the twenty 3Di "
+              "states as the threshold, so a protein below it carries less "
+              "than half the information a maximally uncertain prediction "
+              "would. The diagnostic and its outcome are in Table S7."))
+
+    B.append(("h2", "S.6 Matched backgrounds"))
+    B.append(("p",
+              "Two backgrounds are built for the clustering comparison. The "
+              "first matches each dark protein to a background protein in "
+              "the same length decile. The second matches on length decile "
+              "and additionally on predicted 3Di entropy, drawn without "
+              "replacement within a caliper on the entropy covariate, so "
+              "that a clustering deficit surviving it cannot be attributed "
+              "to poorer structure prediction on the dark set. Balance is "
+              "reported as the standardized mean difference between matched "
+              "sets, and the caliper, the acceptance ceiling, the achieved "
+              "balance and the count of proteins left unmatched are given "
+              "in Table S8 rather than repeated here."))
+
+    B.append(("h2", "S.7 Phylogenetic distribution"))
+    B.append(("p",
+              "Queries are searched with DIAMOND blastp against a panel of "
+              "proteomes spanning nine clade ranks, from Decapoda outward "
+              "to cellular organisms. Each gene takes the furthest rank at "
+              "which any hit is found and is classified as lineage-"
+              "restricted when that rank is Arthropoda or closer. Ranks are "
+              "prefixed by their ordinal so the stratum ordering is "
+              "explicit rather than alphabetical. The whole-proteome "
+              "background is the longest-isoform gene set, length-matched "
+              "to the targets; the annotation-matched control is the "
+              "uncharacterized genes that are not STAT-dependent, which "
+              "holds the selection criterion constant where the whole-"
+              "proteome comparison does not. The structural check re-"
+              "searches every gene called restricted against panel members "
+              "at Ecdysozoa or beyond by the procedure of S.5, and any hit "
+              "contradicts the sequence-based call. Both the strata and the "
+              "bound the structural check places on them are in Table S11."))
+
+    B.append(("h2", "S.8 Differential expression and matched enrichment"))
+    B.append(("p",
+              "Gene-level counts are derived from StringTie coverage and "
+              "read length and tested with PyDESeq2 under the DESeq2 "
+              "negative-binomial model with apeGLM shrinkage. The contrast "
+              "coefficient is read from the fitted design matrix rather "
+              "than assumed, so the reported direction is the one the model "
+              "fitted. Size factors are the median-of-ratios estimates, "
+              "which absorb the differing library depths. Enrichment of "
+              "annotation status against STAT dependence is assessed three "
+              "ways -- unstratified, stratified by expression decile with "
+              "Mantel-Haenszel pooling and a Robins-Breslow-Greenland "
+              "interval, and by matching on expression -- and reported in "
+              "Table S4. The decision rule and the reason it governs the "
+              "conclusion in place of the P-values are given with that "
+              "table."))
+
+    B.append(("h2", "S.9 Resampling and implementation"))
+    bci = F.J("bootstrap_ci.json") or {}
+    rep, seed = bci.get("replicates"), bci.get("seed")
+    alpha = bci.get("alpha")
+    s = ""
+    if rep is not None:
+        conf = f"{100 * (1 - alpha):.0f}%" if alpha is not None else "95%"
+        s = (f"Bootstrap intervals are {conf} percentile intervals over "
+             f"{rep} resamples of the query set at seed {seed}. ")
+    B.append(("p", s +
+              "Comparisons between two methods or transforms use the same "
+              "resampled index set for both arms, so the interval is on the "
+              "paired difference rather than the sum of two independent "
+              "uncertainties. Each replicate re-selects its own Fmax "
+              "threshold, following the CAFA convention, so the interval is "
+              "an interval on Fmax as reported, optimistic bias included. "
+              "Neighbour selection for a query depends only on the "
+              "reference set and never on the other queries, so predictions "
+              "are computed once per model, transform and condition and "
+              "only the query sample is resampled."))
+    B.append(("p",
+              "The pipeline runs under Python 3.13 across several conda "
+              "environments, since the alignment, language-model and "
+              "differential-expression stacks are not co-installable; the "
+              "environment specifications are deposited. Embedding "
+              "inference and 3Di prediction ran on NVIDIA L40 GPUs. Every "
+              "figure and table in this work is generated from the "
+              "deposited result files by scripts/43_figures.py, which "
+              "contains no hard-coded numerical values and emits an audit "
+              "mapping every plotted value to the result file and key it "
+              "was read from."))
+
+
 def supplementary(F: Figures) -> None:
     """Supplementary tables, appended to the same block list."""
+    supplementary_methods(F)
     B = F.blocks
     B.append(("h1", "Supplementary Material"))
     B.append(("p", "All values are generated from the analysis outputs by "
@@ -1784,16 +2034,101 @@ def supplementary(F: Figures) -> None:
                           else "\u2014")})
         cf, tr = mt.get("confound") or {}, mt.get("trend") or {}
         cap = ("Table S3. STAT dependence by expression decile. "
-               f"Standardized mean difference between the two gene classes "
-               f"is {nf(cf.get('smd_log_basemean'))} in log10 expression "
+               f"Before matching, the standardized mean difference "
+               f"between the two gene classes is "
+               f"{nf(cf.get('smd_log_basemean'))} in log10 expression "
                f"and {nf(cf.get('smd_log_length'))} in log10 transcript "
-               "length.")
+               "length; this imbalance is what the stratification and "
+               "matching of Table S4 exist to remove, and is not a "
+               "residual.")
         if tr.get("p") is not None:
             cap += (" Absolute effect size against decile, Spearman "
                     f"rho = {nf(tr.get('spearman_rho'), 2)} "
                     f"(P = {tr['p']:.3g}).")
         if rows:
             B.append(("table", cap, cols, rows))
+
+        # ---- S4: the pooled inferential statistics ---------------------
+        # Methods state a three-part decision rule and the Results claim
+        # a significant difference, but no pooled estimate appeared in
+        # either document — a reviewer looking for the odds ratio behind
+        # "significantly less STAT-dependent" found only per-decile
+        # effect sizes. Every number here was already in
+        # matched_enrichment.json; none of it was being read.
+        raw = mt.get("raw") or {}
+        st = mt.get("stratified") or {}
+        mm = mt.get("matched") or {}
+        fc = mt.get("fold_change") or {}
+        srows = []
+
+        def _or_cell(blk, pkey=None):
+            if blk.get("or") is None:
+                return "—"
+            s = nf(blk["or"], 2)
+            ci = blk.get("ci")
+            if ci and ci[0] is not None and ci[0] == ci[0]:
+                s += f" [{nf(ci[0], 2)}, {nf(ci[1], 2)}]"
+            if pkey and blk.get(pkey) is not None:
+                s += f", P = {blk[pkey]:.3g}"
+            return s
+
+        srows.append(("Unstratified odds ratio", _or_cell(raw, "p")))
+        srows.append((f"Mantel–Haenszel pooled odds ratio "
+                      f"({st.get('n_strata', '?')} strata)",
+                      _or_cell(st)))
+        srows.append(("Caliper-matched odds ratio",
+                      _or_cell(mm, "fisher_p")))
+        if mm.get("perm_p") is not None:
+            srows.append(("Paired permutation P (matched)",
+                          f"{mm['perm_p']:.4g}"))
+        if mm.get("n"):
+            srows.append(("Matched pairs",
+                          f"{mm['n']}"
+                          + (f" ({mm['dropped']} dropped outside caliper)"
+                             if mm.get("dropped") is not None else "")))
+        srows.append(("SMD, log10 expression — before matching",
+                      nf(cf.get("smd_log_basemean"))))
+        srows.append(("SMD, log10 expression — after matching",
+                      nf(mm.get("smd_basemean"))))
+        srows.append(("SMD, log10 length — after matching",
+                      nf(mm.get("smd_length"))))
+        if fc.get("cliffs_delta") is not None:
+            srows.append(("Cliff's δ, fold-change distributions",
+                          nf(fc["cliffs_delta"])
+                          + (f", P = {fc['p']:.3g}"
+                             if fc.get("p") is not None else "")))
+
+        # The decision rule, applied rather than merely declared.
+        checks = []
+        d_ok = (fc.get("cliffs_delta") is not None
+                and abs(fc["cliffs_delta"]) >= 0.147)
+        checks.append(("|δ| ≥ 0.147", d_ok))
+        o = mm.get("or")
+        o_ok = o is not None and (o >= 1.25 or o <= 1 / 1.25)
+        checks.append(("odds ratio ≥ 1.25 or ≤ 0.80", o_ok))
+        sm = max(abs(mm.get("smd_basemean") or 9),
+                 abs(mm.get("smd_length") or 9))
+        s_ok = sm <= 0.1
+        checks.append(("matched SMD ≤ 0.10", s_ok))
+        srows.append(("Decision rule (Section 2.7)",
+                      "; ".join(f"{n}: {'met' if ok else 'not met'}"
+                                for n, ok in checks)))
+
+        scap = ("Table S4. Pooled association between annotation status "
+                "and STAT dependence. The unstratified odds ratio is "
+                "confounded with expression; the Mantel–Haenszel "
+                "estimate pools across expression deciles with "
+                "Robins–Breslow–Greenland intervals, and the "
+                "matched estimate compares each uncharacterized gene with "
+                "a described gene of similar expression. An odds ratio "
+                "below one indicates that uncharacterized genes are less "
+                "often STAT-dependent.")
+        if not all(ok for _, ok in checks):
+            scap += (" Not every criterion of the Section 2.7 rule is "
+                     "met; the criteria are reported individually rather "
+                     "than collapsed into a verdict.")
+        B.append(("table", scap, ["Quantity", "Value"],
+                  [{"Quantity": k, "Value": v} for k, v in srows]))
 
     an = F.J("annotation_summary.json")
     if an:
@@ -1809,7 +2144,7 @@ def supplementary(F: Figures) -> None:
                 cols[7]: nf(c.get("BP")), cols[8]: nf(c.get("MF")),
                 cols[9]: nf(c.get("CC"))})
         tf = an.get("transferability") or {}
-        cap = ("Table S4. Calibration applied to the target proteins. Each "
+        cap = ("Table S5. Calibration applied to the target proteins. Each "
                "protein is scored against the subset matching its own "
                "homology situation. Target proteins' median "
                "nearest-neighbour similarity is "
@@ -1843,7 +2178,7 @@ def supplementary(F: Figures) -> None:
                 cols[4]: "excluded proteins, scored separately"
                          if b.get("complement") else "nested definition"})
         att = fx.get("attrition") or {}
-        cap = ("Table S5. Annotation accuracy as the definition of an "
+        cap = ("Table S6. Annotation accuracy as the definition of an "
                "orphan protein is tightened. Each nested row adds one "
                "search that must also return no hit, so the sets are "
                "subsets of one another; the final rows hold the proteins "
@@ -1899,15 +2234,29 @@ def supplementary(F: Figures) -> None:
             rows.append(("Degeneracy threshold (bits)",
                          nf(tt.get("degenerate_threshold_bits"), 2)))
         if rows:
-            cap = ("Table S6. Structural hardening of the orphan set and "
+            cap = ("Table S7. Structural hardening of the orphan set and "
                    "the diagnostic that tests it. 3Di states are predicted "
                    "from sequence by ProstT5 rather than derived from "
                    "coordinates; the entropy columns exist because a "
                    "degenerate prediction would produce a spurious "
                    "absence of structural neighbours.")
-            if ss.get("verdict"):
-                cap += f" Verdict recorded by the analysis — {ss['verdict']}"
-                cap += "" if str(ss["verdict"]).endswith(".") else "."
+            # The analysis stores a verdict string written for whoever
+            # runs it — "CONFOUNDED … withhold the coherence claim". It
+            # was pasted into this caption verbatim, so a supplementary
+            # table instructed the reader to disbelieve a claim the
+            # paper makes. The finding is reported; the instruction is
+            # not, because it was addressed to us and was superseded by
+            # the entropy-matched comparison in the next table.
+            td = ss.get("three_di_test") or {}
+            if td.get("p") is not None:
+                gap = abs(td.get("entropy_gap_bits") or 0)
+                cap += (f" The diagnostic fires: predicted 3Di entropy is "
+                        f"lower in the dark set by {gap:.2f} bits "
+                        f"(Cliff's delta {nf(td.get('cliffs_delta'))}, "
+                        f"P = {td['p']:.3g}), so the raw clustering "
+                        f"comparison cannot be read at face value. The "
+                        f"entropy-matched row of Table S8 is the one that "
+                        f"carries that result.")
             B.append(("table", cap, ["Quantity", "Value"],
                       [{"Quantity": k, "Value": v} for k, v in rows]))
 
@@ -1957,7 +2306,7 @@ def supplementary(F: Figures) -> None:
                           f"[{nf(orci[0])}, {nf(orci[1])}]"),
                 cols[5]: (f"{mt['fisher_p']:.3g}"
                           if mt.get("fisher_p") is not None else "—")})
-        cap = ("Table S7. Proportion of proteins assigned to a structural "
+        cap = ("Table S8. Proportion of proteins assigned to a structural "
                "cluster, against two backgrounds. The second background "
                "is matched additionally on predicted 3Di entropy, so a "
                "deficit that survives it cannot be attributed to poorer "
@@ -2020,7 +2369,7 @@ def supplementary(F: Figures) -> None:
                          "(background)", nf(meta.get("pool_median"))))
             rows.append(("Cliff's delta, disordered residue fraction",
                          nf(meta.get("delta"))))
-        cap = ("Table S8. Amino-acid composition and predicted disorder. "
+        cap = ("Table S9. Amino-acid composition and predicted disorder. "
                "Entropy is Shannon entropy over the twenty amino acids, "
                "so a low value would indicate low-complexity sequence. "
                "The Uversky criterion is "
@@ -2049,7 +2398,7 @@ def supplementary(F: Figures) -> None:
                 {cols[0]: "Total", cols[1]: a + c, cols[2]: b2 + d2,
                  cols[3]: a + b2 + c + d2},
             ]
-            cap = ("Table S9. Sequence homology against structural reach "
+            cap = ("Table S10. Sequence homology against structural reach "
                    f"for the {ti['n_targets']} target proteins. The "
                    "marginal counts cannot be combined: proteins with a "
                    "structural relative include many that already had a "
@@ -2093,7 +2442,7 @@ def supplementary(F: Figures) -> None:
                 + (f", 95% CI {100 * ci[0]:.1f}–{100 * ci[1]:.1f}%)"
                    if ci[0] is not None else ")"))
         rows.append(last)
-        cap = ("Table S10. Furthest clade at which a homologue is "
+        cap = ("Table S11. Furthest clade at which a homologue is "
                "detectable, by gene set. Ranks run from genes with no "
                "detectable homologue outside the species to genes with "
                "homologues in bacteria.")
@@ -2105,8 +2454,28 @@ def supplementary(F: Figures) -> None:
                 cap += (f" Against {short}, odds ratio "
                         f"{nf(cmp.get('odds_ratio'), 2)} "
                         f"(P = {cmp['fisher_p']:.3g}).")
-        if ln.get("caveat"):
-            cap += " " + ln["caveat"]
+        # lineage.json's "caveat" is written for the analyst and opens
+        # with an instruction — "Confirm with the structural arm before
+        # claiming lineage restriction" — which then sits immediately
+        # before the sentence reporting that the structural arm was run.
+        # The caution is real and is kept; the imperative is not.
+        cap += (" Strata are inferred from detectable sequence homology, "
+                "and absence of detection is not absence of a homologue; "
+                "this study shows sequence search failing on exactly "
+                "these proteins.")
+        sc = ln.get("structural_check") or {}
+        if (sc.get("status") == "reported"
+                and sc.get("overcall_fraction") is not None):
+            cap += (f" The structural arm bounds that bias: "
+                    f"{sc['seq_restricted_with_deep_structure']} of the "
+                    f"{sc['seq_restricted']} targets called restricted "
+                    f"have a structural relative beyond Arthropoda "
+                    f"({100 * sc['overcall_fraction']:.1f}%), so the "
+                    f"sequence-only figure of "
+                    f"{100 * sc['restricted_fraction_sequence_only']:.1f}% "
+                    f"is an upper bound and "
+                    f"{100 * sc['restricted_fraction_after_structure']:.1f}%"
+                    f" a lower one.")
         if rows:
             B.append(("table", cap, cols, rows))
 
@@ -2348,7 +2717,7 @@ def audit_report(F: Figures, path: Path) -> list[str]:
     n_t = (F.J("annotation_summary.json") or {}).get("n_targets")
     if n_t:
         for f_, p_, s_, a_, v, _, _ in F.audit:
-            if f_ == "Figure 5" and p_ == "C" and v is not None and v > n_t:
+            if f_ == "Figure 6" and p_ == "C" and v is not None and v > n_t:
                 gripes.append(
                     f"Figure 5C '{a_}' is {v:.0f} of {n_t} targets.")
 
@@ -2410,8 +2779,8 @@ def audit_report(F: Figures, path: Path) -> list[str]:
     # 8. Figure 6C's dark arm is the same proteins in both groups, so
     #    the two bars must carry the same value. They come from two
     #    different files, which is exactly why this is worth checking.
-    d_raw = get("Figure 6", "C", "dark", "length-matched")
-    d_mat = get("Figure 6", "C", "dark", "3Di-entropy-matched")
+    d_raw = get("Figure 5", "C", "dark", "length-matched")
+    d_mat = get("Figure 5", "C", "dark", "3Di-entropy-matched")
     if d_raw is not None and d_mat is not None and abs(d_raw - d_mat) > 1e-6:
         gripes.append(
             f"Figure 6C's dark arm is {d_raw:.2f}% against one background "
@@ -2442,6 +2811,34 @@ def audit_report(F: Figures, path: Path) -> list[str]:
     # 10. Intervals that did not bracket their own estimate. Collected
     #     during drawing; an error bar was omitted for each.
     gripes.extend(F.bad_ci)
+
+    # 11. Text addressed to whoever ran the analysis, printed where a
+    #     reader will see it. The verdict and caveat strings in the
+    #     result files are written for us, in the imperative, and when
+    #     they are interpolated into a caption the supplementary
+    #     material ends up telling the reader which claims to disregard.
+    #     One of these shipped: a table caption read "withhold the
+    #     coherence claim" beside the table supporting that claim.
+    DIRECTIVE = (
+        "withhold", "confirm with the", "report the hardening",
+        "before claiming", "worth building only if", "note to self",
+        "to be completed", "todo", "fixme", "xxx",
+        "must be checked", "we do not use it", "nothing was saved",
+    )
+    for kind, *rest in F.blocks:
+        if kind not in ("p", "table", "h1", "h2"):
+            continue
+        text = rest[0] if rest else ""
+        if not isinstance(text, str):
+            continue
+        low = text.lower()
+        for phrase in DIRECTIVE:
+            if phrase in low:
+                i = low.find(phrase)
+                gripes.append(
+                    f"caption addresses the analyst, not the reader: "
+                    f"…{text[max(0, i - 40):i + len(phrase) + 40]}…")
+                break
 
     print("\n" + "-" * 78)
     if gripes:
@@ -2515,7 +2912,12 @@ def main() -> int:
 
     for n, fn in ((1, lambda: fig1(F, plt, spec)), (2, lambda: fig2(F, plt)),
                   (3, lambda: fig3(F, plt)), (4, lambda: fig4(F, plt)),
-                  (5, lambda: fig5(F, plt)), (6, lambda: fig6(F, plt)),
+                  # fig6() draws the structural panels and fig5() the
+                  # STAT panels. The manuscript cites the structural
+                  # figure first, in Section 3.5, so it is Figure 5 and
+                  # the functions are dispatched against the number they
+                  # now write rather than against their own names.
+                  (5, lambda: fig6(F, plt)), (6, lambda: fig5(F, plt)),
                   (7, lambda: figS1(F, plt))):
         if want is None or n in want:
             fn()

@@ -98,8 +98,8 @@ Code is MIT (`LICENSE`). Results, figures and tables are CC-BY-4.0.
 
 ## Contact
 
-https://github.com/abubakarwasagu752-rgb/pmdark1/issues
+emmanuel.oforiamponsah@jcu.edu.au
 
 ---
 
-Built from freeze `20261111T025638Z` on 2026-11-11.
+Built from freeze `20261130T104455Z` on 2026-11-30.

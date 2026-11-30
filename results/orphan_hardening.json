@@ -2,7 +2,7 @@
   "model": "esm2",
   "transform": "whiten",
   "jackhmmer": {
-    "exe": "/storage/slurm/home/68090800301@cpe.kmutt.ac.th/pmdark_work/envs/pmbio/bin/jackhmmer",
+    "exe": "/home/user/pmdark_work/envs/pmbio/bin/jackhmmer",
     "iterations": 5,
     "report_evalue": 10.0
   },

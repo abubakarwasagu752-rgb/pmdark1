@@ -62,7 +62,7 @@ def working_perl() -> str | None:
     conda bakes the environment prefix into Perl's Config_heavy.pl. On this
     cluster the prefix contains an '@':
 
-        /storage/slurm/home/68090800301@cpe.kmutt.ac.th/pmdark_work/envs/pmbio
+        /home/user/pmdark_work/envs/pmbio
 
     and Perl parses '@cpe' as an array variable inside those strings:
 
