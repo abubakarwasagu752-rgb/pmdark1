@@ -163,7 +163,7 @@ Table S2. Differential expression summary. Counts are coverage-derived from the 
 | Quantity | Value |
 |---|---|
 | Contrast | WSSV vs PmSTAT_dsRNA_WSSV |
-| Libraries used | 9 |
+| Libraries in contrast | 9 |
 | Libraries excluded | SRR28572179 |
 | Genes quantified | 25226 |
 | Genes tested | 10231 |
@@ -194,9 +194,9 @@ Table S4. Pooled association between annotation status and STAT dependence. The 
 
 | Quantity | Value |
 |---|---|
-| Unstratified odds ratio | 0.55, P = 6.93e-21 |
-| Mantel–Haenszel pooled odds ratio (10 strata) | 0.72 [0.63, 0.83] |
-| Caliper-matched odds ratio | 0.80, P = 0.0101 |
+| Unstratified odds ratio | 0.553, P = 6.93e-21 |
+| Mantel–Haenszel pooled odds ratio (10 strata) | 0.722 [0.631, 0.827] |
+| Caliper-matched odds ratio | 0.805, P = 0.0101 |
 | Paired permutation P (matched) | 0.004 |
 | Matched pairs | 1888 (6 dropped outside caliper) |
 | SMD, log10 expression — before matching | -0.372 |
@@ -214,7 +214,7 @@ Table S5. Calibration applied to the target proteins. Each protein is scored aga
 
 Per-protein predictions are provided as annotation_targets.csv (one row per protein) and annotation_targets_long.csv (one row per protein and term).
 
-Table S6. Annotation accuracy as the definition of an orphan protein is tightened. Each nested row adds one search that must also return no hit, so the sets are subsets of one another; the final rows hold the proteins removed at each step, scored on their own. Accuracy over the full tightening is 0.664 on 94 proteins against 0.649 on 52 (-0.015), and the intervals overlap. The 18 proteins removed by structural hardening score 0.559, below the 70-protein set's 0.625, so removing them raises the mean. A remote structural relative does not make a protein easier to annotate by embedding transfer; fold-level similarity is often functionally uninformative.
+Table S6. Annotation accuracy as the definition of an orphan protein is tightened. Each nested row adds one search that must also return no hit, so the sets are subsets of one another; the final rows hold the proteins removed at each step, scored on their own. Accuracy over the full tightening is 0.664 on 94 proteins against 0.649 on 52 (-0.015), and the intervals overlap. The 18 proteins removed by structural hardening score 0.559, below the 70-protein set's 0.625, so removing them raises the mean.
 
 | Definition | n | Fmax | 95% CI | Role |
 |---|---|---|---|---|

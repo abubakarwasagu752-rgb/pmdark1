@@ -266,7 +266,10 @@ class Figures:
         self.made.append(name)
         log(f"wrote {name}.{{png,svg,pdf,tif}}")
 
-    FIGNUM = re.compile(r"^Figure\s+\d+\.\s*")
+    # S? so supplementary figures strip too. Without it "Figure S1." was
+    # left drawn on the image while the six main figures were stripped,
+    # which is how the inconsistency reached the deposited figures.
+    FIGNUM = re.compile(r"^Figure\s+S?\d+\.\s*")
 
     def title(self, fig, text: str):
         """Short descriptive title drawn onto the figure itself.
@@ -1991,7 +1994,11 @@ def supplementary(F: Figures) -> None:
                 else "\u2014")
         rows = [
             ("Contrast", f"{con.get('a')} vs {con.get('b')}"),
-            ("Libraries used", len(de.get("libraries", {}))),
+            # "used" read as contradicting Section 2.1, which counts the
+            # eleven libraries that survive QC and are quantified. This
+            # row counts the libraries the model actually contrasts —
+            # the two groups being compared, not the whole set.
+            ("Libraries in contrast", len(de.get("libraries", {}))),
             ("Libraries excluded",
              ", ".join(x["run"] for x in de.get("excluded", []))
              or "\u2014"),
@@ -2064,10 +2071,14 @@ def supplementary(F: Figures) -> None:
         def _or_cell(blk, pkey=None):
             if blk.get("or") is None:
                 return "—"
-            s = nf(blk["or"], 2)
+            # Three decimals, not two. The decision rule in Section 2.7
+            # turns on whether the odds ratio clears 0.80, and a matched
+            # estimate of 0.8046 printed as "0.80" leaves a reader unable
+            # to tell a pass from a fail by rounding alone.
+            s = nf(blk["or"], 3)
             ci = blk.get("ci")
             if ci and ci[0] is not None and ci[0] == ci[0]:
-                s += f" [{nf(ci[0], 2)}, {nf(ci[1], 2)}]"
+                s += f" [{nf(ci[0], 3)}, {nf(ci[1], 3)}]"
             if pkey and blk.get(pkey) is not None:
                 s += f", P = {blk[pkey]:.3g}"
             return s
@@ -2192,8 +2203,17 @@ def supplementary(F: Figures) -> None:
                     + ("overlap." if fx.get("intervals_overlap")
                        else "do not overlap."))
         if fx.get("rise_explained"):
-            cap += " " + fx["rise_explained"][0].upper() \
-                + fx["rise_explained"][1:]
+            # The stored string ends with an interpretation — that fold
+            # similarity is often functionally uninformative — which is
+            # an argument, not a description of the table, and is made
+            # already in Sections 3.4 and 4. A caption should say what
+            # the rows show, so keep the descriptive first sentence and
+            # drop the rest. The split needs a period followed by space
+            # and a capital, so decimals inside numbers do not match.
+            txt = str(fx["rise_explained"]).strip()
+            first = re.split(r"(?<=[a-z0-9])\.\s+(?=[A-Z])", txt)[0]
+            first = first.rstrip(".") + "."
+            cap += " " + first[0].upper() + first[1:]
         if rows:
             B.append(("table", cap, cols, rows))
 
